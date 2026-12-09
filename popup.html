@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTT Monitor</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>OTT Monitor <small id="ver"></small></h1>
+  <span class="hdr-right">
+    <span id="ip" class="ip">IP: …</span>
+    <button type="button" id="ipRefresh" class="icon" title="Refresh IP" aria-label="Refresh IP">↻</button>
+    <button type="button" id="compact" class="small" title="Compact view">Compact</button>
+  </span>
+</header>
+
+<div id="updateBar" class="banner" hidden>
+  New version <b id="updVer"></b> is available.
+  <button type="button" id="updDownload" class="link">Download</button>
+</div>
+
+<section id="statusbox" aria-live="polite">
+  <div id="phase" data-phase="idle">Idle</div>
+  <ol id="log" aria-label="Activity log"></ol>
+  <div class="compact-only actions"><button type="button" id="stopCompact">Stop</button></div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="setup" aria-selected="true">Setup</button>
+  <button type="button" role="tab" data-tab="inspector" aria-selected="false">Inspector</button>
+  <button type="button" role="tab" data-tab="channels" aria-selected="false">Channels</button>
+  <button type="button" role="tab" data-tab="settings" aria-selected="false">Settings</button>
+</nav>
+
+<!-- ───────── SETUP ───────── -->
+<section class="panel" id="tab-setup">
+<form id="f" novalidate>
+  <label class="wide">Platform
+    <select id="platform"></select>
+  </label>
+
+  <label class="wide">URL
+    <span class="row"><input type="url" id="url" spellcheck="false">
+    <button type="button" id="navigate" class="small" title="Open the URL in this tab">Navigate</button>
+    <button type="button" id="openWin" class="small" title="Open the URL in a new window with the saved size and position">Open window</button></span>
+  </label>
+  <div class="wide hint">Monitors the tab that is active in this window when you press Start.</div>
+
+  <div class="wide winrow">
+    <select id="winSize" aria-label="Window size">
+      <option value="SM">SM — 550×450</option>
+      <option value="MD">MD — 650×550</option>
+      <option value="LG">LG — 750×650</option>
+    </select>
+    <button type="button" id="winApply" class="small" title="Resize this window">Size</button>
+    <button type="button" id="winSave" class="small" title="Remember this window's position">Save pos</button>
+    <button type="button" id="winRepos" class="small" title="Move this window to the saved position and size">Reposition</button>
+    <button type="button" id="mute" class="small">🔇 Mute</button>
+    <button type="button" id="winClose" class="small danger" title="Close this browser window">Close window</button>
+  </div>
+
+  <label>Start
+    <span class="row"><input type="datetime-local" id="start" step="1" required>
+    <button type="button" id="now" class="small">Now</button></span>
+  </label>
+  <label>End <small>(optional)</small>
+    <input type="datetime-local" id="end" step="1">
+  </label>
+
+  <label>Scan offset (min) <small title="Minutes subtracted from the time found on the page">ⓘ</small>
+    <span class="row"><input type="number" id="scanOff" min="0" max="480" step="1" value="60">
+    <button type="button" id="scan" class="small" title="Read the start time from the page">Scan</button></span>
+  </label>
+  <label>Refresh every (s)
+    <input type="number" id="refresh" min="5" max="3600" step="1" value="60">
+  </label>
+
+  <label>Page-load wait (s)
+    <input type="number" id="load" min="0" max="180" step="1" value="5">
+  </label>
+  <label id="kwrow" hidden>Event keyword
+    <input type="text" id="kw" maxlength="80" spellcheck="false">
+  </label>
+
+  <label class="check wide"><input type="checkbox" id="freeze"> Freeze detection after playback starts</label>
+  <label class="wide">Freeze detection until <small>(optional, default 6 h after start)</small>
+    <input type="datetime-local" id="freezeEnd" step="1">
+  </label>
+
+  <details class="wide">
+    <summary>Advanced</summary>
+    <div class="adv">
+      <label>Click delay (s)
+        <input type="number" id="delay" min="0" max="60" step="1" value="1">
+      </label>
+      <label>Selector type
+        <select id="seltype">
+          <option value="">Platform default</option>
+          <option value="xpath">XPath</option>
+          <option value="css">CSS selector</option>
+          <option value="id">ID</option>
+          <option value="class">Class name</option>
+        </select>
+      </label>
+      <label class="wide">Custom click targets <small>(one per line, replaces the defaults)</small>
+        <textarea id="targets" rows="3" spellcheck="false" maxlength="3000"></textarea>
+      </label>
+      <div class="wide row"><button type="button" id="test" class="small">Test targets</button>
+        <span class="hint" id="testOut"></span></div>
+      <label class="check wide"><input type="checkbox" id="trusted" checked> Trusted clicks (real mouse/keyboard input; the browser shows a short "debugging" banner while clicking). On by default.</label>
+    </div>
+  </details>
+
+  <div class="wide actions">
+    <button type="submit" id="go" class="primary">Start</button>
+    <button type="button" id="stop">Stop</button>
+    <button type="button" id="freezeOnly" title="Video is already playing: start freeze detection right now">Freeze only</button>
+  </div>
+  <p class="wide err" id="err" role="alert" hidden></p>
+</form>
+</section>
+
+<!-- ───────── INSPECTOR ───────── -->
+<section class="panel" id="tab-inspector" hidden>
+  <div class="row">
+    <button type="button" id="inspStart" class="small primary">▶ Start inspect</button>
+    <button type="button" id="inspStop" class="small">■ Stop</button>
+    <button type="button" id="inspClear" class="small">Clear</button>
+    <button type="button" id="inspSave" class="small">Save JSON</button>
+  </div>
+  <p class="hint">Start, then click the element in the page (the popup closes). Open the extension again to see what was captured. "Use" puts the selector into Advanced → Custom click targets.</p>
+  <p class="err" id="inspErr" hidden></p>
+  <ol id="caps"></ol>
+</section>
+
+<!-- ───────── CHANNELS ───────── -->
+<section class="panel" id="tab-channels" hidden>
+  <div class="row"><button type="button" id="chLoad" class="small">↺ Refresh</button><span class="hint" id="chStatus"></span></div>
+  <div class="tablewrap"><table id="chTable"><thead><tr><th>Country</th><th>Channel</th><th>ID</th><th>PC</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ───────── SETTINGS ───────── -->
+<section class="panel" id="tab-settings" hidden>
+  <form id="sf" novalidate class="grid">
+    <h2 class="wide">Alerts</h2>
+    <label class="check wide"><input type="checkbox" id="sNotify"> Desktop notification</label>
+    <label class="wide">E-mail webhook URL <small>(see README: Google Apps Script)</small>
+      <input type="url" id="sHook" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    </label>
+    <label class="wide">Send e-mail to
+      <input type="text" id="sMailTo" spellcheck="false" placeholder="name@company.com">
+    </label>
+    <div class="wide actions">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" id="sTest">Send test alert</button>
+      <button type="button" id="sPre">Run pre-check now</button>
+    </div>
+    <h2 class="wide">Updates</h2>
+    <label class="wide">Version file on GitHub
+      <input type="url" id="sUpd" spellcheck="false">
+    </label>
+    <label class="wide">Download link
+      <input type="url" id="sDl" spellcheck="false">
+    </label>
+    <div class="wide row"><button type="button" id="sCheck" class="small">Check for update now</button><span class="hint" id="sUpdOut"></span></div>
+    <h2 class="wide">Log history</h2>
+    <p class="wide hint">Every log line is also kept here (last 6000 lines, survives browser restarts and new jobs).</p>
+    <div class="wide row">
+      <button type="button" id="sExport" class="small">Export log (.txt)</button>
+      <button type="button" id="sClearHist" class="small">Clear history</button>
+      <span class="hint" id="sHistOut"></span>
+    </div>
+    <p class="wide err" id="sErr" role="alert" hidden></p>
+    <p class="wide ok" id="sOk" hidden></p>
+  </form>
+</section>
+
+<script src="scan.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

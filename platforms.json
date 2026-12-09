@@ -1,0 +1,1148 @@
+{
+  "version": 2,
+  "platforms": [
+    {
+      "id": "prime-video-usa",
+      "name": "Prime Video USA",
+      "url": "https://www.amazon.com/gp/video/sports",
+      "origins": [
+        "https://*.amazon.com/*",
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "US",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-it",
+      "name": "Prime Video IT",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "IT",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-br",
+      "name": "Prime Video BR",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "BR",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-uk",
+      "name": "Prime Video UK",
+      "url": "https://www.amazon.co.uk/gp/video/sports",
+      "origins": [
+        "https://*.amazon.co.uk/*",
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "GB",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-de",
+      "name": "Prime Video DE",
+      "url": "https://www.amazon.de/gp/video/sports",
+      "origins": [
+        "https://*.amazon.de/*",
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "DE",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-es",
+      "name": "Prime Video ES",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "ES",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-jp",
+      "name": "Prime Video JP",
+      "url": "https://www.amazon.co.jp/",
+      "origins": [
+        "https://*.amazon.co.jp/*",
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "JP",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-mx",
+      "name": "Prime Video MX",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "MX",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-fr",
+      "name": "Prime Video FR",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "FR",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "prime-video-au",
+      "name": "Prime Video AU",
+      "url": "https://www.primevideo.com",
+      "origins": [
+        "https://*.primevideo.com/*",
+        "https://*.amazon.com.au/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-automation-id=\"circular-playbutton\"]",
+        "//*[@data-testid=\"play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "AU",
+      "scan": {
+        "parser": "amazon",
+        "selector": "[data-testid=\"buy-box-msg\"]",
+        "waitMs": 10000
+      }
+    },
+    {
+      "id": "dazn-de",
+      "name": "DAZN DE",
+      "url": "https://www.dazn.com/en-DE/home",
+      "origins": [
+        "https://*.dazn.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "joinLive": true
+    },
+    {
+      "id": "dazn-es",
+      "name": "DAZN ES",
+      "url": "https://www.dazn.com/en-ES/home",
+      "origins": [
+        "https://*.dazn.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "joinLive": true
+    },
+    {
+      "id": "dazn-it",
+      "name": "DAZN IT",
+      "url": "https://www.dazn.com/en-IT",
+      "origins": [
+        "https://*.dazn.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "joinLive": true
+    },
+    {
+      "id": "dazn-us",
+      "name": "DAZN US",
+      "url": "https://www.dazn.com/en-US/home",
+      "origins": [
+        "https://*.dazn.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "joinLive": true,
+      "vpnCountry": "US"
+    },
+    {
+      "id": "dstv",
+      "name": "DStv",
+      "url": "https://dstv.stream/#/livetv/sport",
+      "origins": [
+        "https://*.dstv.stream/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": true,
+        "recovery": "refreshOnly",
+        "profileSelector": "//img[contains(@class,\"Avatar_avatar__jkjO-\")]"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock",
+      "url": "https://www.peacocktv.com/watch/home",
+      "origins": [
+        "https://*.peacocktv.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//div[contains(@class,\"profiles__avatar--image\") and contains(@aria-label,\"Ingrid\")]",
+        "//*[@data-testid=\"watch-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 3,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly",
+        "profileSelector": "//div[contains(@class,\"profiles__avatar--image\") and contains(@aria-label,\"Ingrid\")]",
+        "liveSelector": "//*[@data-testid=\"watch-button\"]"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "US"
+    },
+    {
+      "id": "coupang-play",
+      "name": "Coupang Play",
+      "url": "https://www.coupangplay.com",
+      "origins": [
+        "https://*.coupangplay.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-cy=\"playCtaButtonText\" and contains(.,\"Watch Live Now\")]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "spotv-now-jp",
+      "name": "SPOTV Now JP",
+      "url": "https://spotvnow.jp/schedule/0",
+      "origins": [
+        "https://*.spotvnow.jp/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//div[contains(@class,\"match-column\")]//div[contains(@class,\"view-box live\")]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 8,
+      "clickDelay": 2,
+      "keyword": true,
+      "preClick": {
+        "targets": [
+          "//button[contains(@class,\"login-btn\")]",
+          "//button[contains(@class,\"default\") and contains(.,\"ログイン\")]"
+        ],
+        "wait": 5,
+        "navUrl": "https://spotvnow.jp/schedule/0"
+      },
+      "postClick": {
+        "targets": [
+          "//button[contains(@class,\"vue-confirm-btn live-btn\")]"
+        ],
+        "wait": 3,
+        "switchWait": 3,
+        "followNewTab": true
+      },
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "MD",
+      "ctrlClick": true
+    },
+    {
+      "id": "nba-docomo",
+      "name": "NBA Docomo",
+      "url": "https://nba.docomo.ne.jp/schedule",
+      "origins": [
+        "https://*.ne.jp/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//button[contains(normalize-space(.),\"LIVEを再生\")]",
+        "//video-js | //video"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": false,
+      "keyPress": " ",
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "keyPressLast": true,
+      "playVerify": true,
+      "stopOnMiss": true,
+      "scanOffset": 10,
+      "windowSize": "SM",
+      "skipIfPlaying": true,
+      "noScroll": true
+    },
+    {
+      "id": "paramount",
+      "name": "Paramount+",
+      "url": "https://www.paramountplus.com",
+      "origins": [
+        "https://*.paramountplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//article[contains(@class,\"live-event\")]//a"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 2,
+      "keyword": true,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "tod",
+      "name": "TOD",
+      "url": "https://www.tod.tv",
+      "origins": [
+        "https://*.tod.tv/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "id",
+      "targets": [
+        "watch_live_click"
+      ],
+      "refreshFirst": false,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "remonitor"
+      },
+      "playVerify": true,
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "disney-us",
+      "name": "Disney+ US",
+      "url": "https://www.disneyplus.com/home",
+      "origins": [
+        "https://*.disneyplus.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"modal-action-button\"]",
+        "//*[@data-testid=\"playback-action-button\"]",
+        "//*[@data-testid=\"live-modal-watch-live-action-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "disney-se",
+      "name": "Disney+ SE",
+      "url": "https://www.disneyplus.com/home",
+      "origins": [
+        "https://*.disneyplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"modal-action-button\"]",
+        "//*[@data-testid=\"playback-action-button\"]",
+        "//*[@data-testid=\"live-modal-watch-live-action-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "disney-dk",
+      "name": "Disney+ DK",
+      "url": "https://www.disneyplus.com/home",
+      "origins": [
+        "https://*.disneyplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"modal-action-button\"]",
+        "//*[@data-testid=\"playback-action-button\"]",
+        "//*[@data-testid=\"live-modal-watch-live-action-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "disney-ar",
+      "name": "Disney+ AR",
+      "url": "https://www.disneyplus.com/en-gb/home",
+      "origins": [
+        "https://*.disneyplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"modal-action-button\"]",
+        "//*[@data-testid=\"playback-action-button\"]",
+        "//*[@data-testid=\"live-modal-watch-live-action-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "MD"
+    },
+    {
+      "id": "disney-br",
+      "name": "Disney+ BR",
+      "url": "https://www.disneyplus.com/en-gb/home",
+      "origins": [
+        "https://*.disneyplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"modal-action-button\"]",
+        "//*[@data-testid=\"playback-action-button\"]",
+        "//*[@data-testid=\"live-modal-watch-live-action-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 2,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "MD"
+    },
+    {
+      "id": "fancode",
+      "name": "FanCode",
+      "url": "https://www.fancode.com",
+      "origins": [
+        "https://*.fancode.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 30,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "started",
+        "key": "m"
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "LG"
+    },
+    {
+      "id": "tencent",
+      "name": "Tencent",
+      "url": "https://sports.qq.com/kbsweb/index.htm",
+      "origins": [
+        "https://*.qq.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": false,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "stan",
+      "name": "Stan",
+      "url": "https://play.stan.com.au/sport",
+      "origins": [
+        "https://*.stan.com.au/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//span[contains(@class,\"play__label\") and text()=\"Watch Live\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 2,
+      "keyword": false,
+      "forceJsClick": true,
+      "dispatchClick": true,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly",
+        "shadowHost": "stan-player"
+      },
+      "scanOffset": 15,
+      "windowSize": "LG",
+      "scan": {
+        "parser": "stan",
+        "selector": "section.program__details-extended .program__extra"
+      }
+    },
+    {
+      "id": "wowow",
+      "name": "WOWOW",
+      "url": "https://wod.wowow.co.jp/live-schedule",
+      "origins": [
+        "https://*.wowow.co.jp/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 60,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly",
+        "liveSelector": "//a[contains(@class,\"btn-fill\") and contains(.,\"ライブを再生\")]"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM"
+    },
+    {
+      "id": "espn-us",
+      "name": "ESPN+ US",
+      "url": "https://www.espn.com/watch/schedule",
+      "origins": [
+        "https://*.espn.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 15,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "anyAdvanced",
+        "key": "m"
+      },
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 10,
+      "windowSize": "MD",
+      "vpnCountry": "US",
+      "scan": {
+        "parser": "espn",
+        "selector": ".WatchPaywall__subtitle"
+      }
+    },
+    {
+      "id": "viaplay-dk",
+      "name": "Viaplay DK",
+      "url": "https://viaplay.dk/",
+      "origins": [
+        "https://*.viaplay.dk/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"play-button-text\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM",
+      "vpnCountry": "HR",
+      "scan": {
+        "parser": "viaplay",
+        "selector": "[class*=\"StartTime_container\"]"
+      }
+    },
+    {
+      "id": "victory",
+      "name": "Victory+",
+      "url": "https://victoryplus.com/",
+      "origins": [
+        "https://*.victoryplus.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 15,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "vpnCountry": "US"
+    },
+    {
+      "id": "u-next",
+      "name": "U-Next",
+      "url": "https://video.unext.jp/",
+      "origins": [
+        "https://*.unext.jp/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [
+        "//*[@data-testid=\"liveTitleDetail-stage-play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 8,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 30,
+      "windowSize": "SM"
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "url": "https://www.dailymotion.com",
+      "origins": [
+        "https://*.dailymotion.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": false,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "teleantillas",
+      "name": "Teleantillas",
+      "url": "https://teleantillas.com.do/en-vivo/",
+      "origins": [
+        "https://*.dailymotion.com/*",
+        "https://*.teleantillas.com.do/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": false,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly",
+        "unmuteSelector": "//button[@data-testid=\"tap-to-unmute\"]",
+        "iframes": [
+          "dailymotion.com",
+          "geo.dailymotion.com"
+        ]
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "fubo",
+      "name": "Fubo",
+      "url": "https://www.fubo.tv/",
+      "origins": [
+        "https://*.fubo.tv/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 1,
+      "keyword": false,
+      "postRefreshKey": " ",
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "MD"
+    },
+    {
+      "id": "hotstar",
+      "name": "Hotstar",
+      "url": "https://www.hotstar.com/in/home",
+      "origins": [
+        "https://*.hotstar.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 5,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": false,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "MD"
+    },
+    {
+      "id": "kayo-sports",
+      "name": "Kayo Sports",
+      "url": "https://kayosports.com.au/",
+      "origins": [
+        "https://*.kayosports.com.au/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//button[@data-test-id=\"join-live-button\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 35,
+      "clickDelay": 3,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM"
+    },
+    {
+      "id": "spotv-now-id",
+      "name": "SPOTV Now ID",
+      "url": "https://www.spotvnow.com/",
+      "origins": [
+        "https://*.spotvnow.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [
+        "//button[@aria-label=\"Play\"]"
+      ],
+      "refreshFirst": true,
+      "loadWait": 10,
+      "clickDelay": 1,
+      "keyword": false,
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly",
+        "liveSelector": "//button[@aria-label=\"Play\"]"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "hideControls": "header, nav, h1, [class*='breadcrumb'], [class*='header']"
+    },
+    {
+      "id": "canal-plus",
+      "name": "Canal+",
+      "url": "https://www.canalplus.com/live/tab/direct/sport?channel=19",
+      "origins": [
+        "https://*.canalplus.com/*"
+      ],
+      "browser": "Chrome",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 30,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": false,
+        "recovery": "refreshOnly"
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "vpnCountry": "FR"
+    }
+  ]
+}
