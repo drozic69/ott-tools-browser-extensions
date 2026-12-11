@@ -92,3 +92,6 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 
 ## v0.3.13
 - Corrected repository name: github.com/drozic69/ott-tools-browser-extensions.
+
+## v0.3.14
+- DAZN: after clicking "Join live" the extension now waits up to 45 s for the video to really play (it checked once after 10 s before; if DAZN needed longer the cycle counted as failed and the next refresh sent the page back to the menu).

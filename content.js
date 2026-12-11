@@ -229,7 +229,10 @@
     let ok = false;
     if (rule.videoDetect) {
       await liveDialog();
-      if (rule.joinLive && await joinLive()) { if (!(await nap(10000))) return; }   // give the stream time to start after the click
+      if (rule.joinLive && await joinLive()) {            // DAZN needs a while to start the stream after the click:
+        for (let t = 0; t < 45000 && !videoPlaying(rule.videoDetect.mode); t += 2000)   // wait up to 45 s for it before judging
+          if (!(await nap(2000))) return;
+      }
       ok = videoPlaying(rule.videoDetect.mode);
       if (ok && rule.videoDetect.key) await pressKey(rule.videoDetect.key);
       if (!ok) log('video not playing yet');
