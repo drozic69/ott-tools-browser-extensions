@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OTT Monitor",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Opens live streams at a scheduled time: refreshes the page, clicks play, and recovers from frozen video.",
   "minimum_chrome_version": "120",
   "icons": {

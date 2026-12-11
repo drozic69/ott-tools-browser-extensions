@@ -624,6 +624,7 @@ async function watchdog() {
     const limit = (job.refreshSec + job.loadWait + 180) * 1000;   // a DAZN cycle also waits up to 45 s for the video
     if (now - job.lastActivity > limit) {
       const tiw = await tabInfo(job.tabId);
+      if (tiw.url === '(tab gone)') return finish(job, 'The monitored tab no longer exists — stopped. Open the stream page and press Start again.', 'error', 'stopped');   // also sends an alert
       await log(`Watchdog: page stopped responding — reloading (${tiw.url})`, 'warn');
       await noteMiss(job, 'page stopped responding');
       await patchJob({ lastActivity: now });
