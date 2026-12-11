@@ -230,8 +230,10 @@
     if (rule.videoDetect) {
       await liveDialog();
       if (rule.joinLive && await joinLive()) {            // DAZN needs a while to start the stream after the click:
-        for (let t = 0; t < 45000 && !videoPlaying(rule.videoDetect.mode); t += 2000)   // wait up to 45 s for it before judging
+        for (let t = 0; t < 45000 && !videoPlaying(rule.videoDetect.mode); t += 2000) {   // wait up to 45 s for it before judging
           if (!(await nap(2000))) return;
+          if (t % 10000 === 0) await send({ type: 'beat' });                               // the watchdog must not think we are stuck
+        }
       }
       ok = videoPlaying(rule.videoDetect.mode);
       if (ok && rule.videoDetect.key) await pressKey(rule.videoDetect.key);
@@ -243,6 +245,7 @@
       log(`${n}/${job.targets.length} clicks OK`, ok ? 'ok' : 'info');
     }
     if (stopped) return;
+    if (!ok) await send({ type: 'miss' });                // counted by the background: alert after several failed cycles in a row
 
     if (ok) {
       if (rule.playVerify && !rule.videoDetect) { await ensurePlaying(); if (stopped) return; }
@@ -269,6 +272,7 @@
     }
 
     log(`waiting ${job.refreshSec}s before refresh`);
+    await send({ type: 'beat' });
     if (await nap(job.refreshSec * 1000)) await send({ type: 'reload' });
   } catch (e) {
     log(`page script error: ${e.message}`, 'error');

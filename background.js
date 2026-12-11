@@ -278,6 +278,26 @@ function precheckTime(startAt) {
 }
 
 // ───────────────────────── job lifecycle ─────────────────────────
+async function tabInfo(tabId) {
+  const t = await chrome.tabs.get(tabId).catch(() => null);
+  return t ? { url: t.url || '', title: t.title || '' } : { url: '(tab gone)', title: '' };
+}
+
+const MISS_ALERT_AFTER = 5;                              // consecutive failed cycles before an alert
+async function noteMiss(job, what) {
+  const j = (await getJob()) || job;
+  const misses = (j.misses || 0) + 1;
+  const now = Date.now();
+  const patch = { misses };
+  if (misses >= MISS_ALERT_AFTER && (!j.lastMissAlert || now - j.lastMissAlert > 30 * 60_000)) {
+    patch.lastMissAlert = now;
+    const ti = await tabInfo(j.tabId);
+    await log(`⛔ ${misses} failed cycles in a row (${what}). Tab: ${ti.title || '?'} — ${ti.url}`, 'error');
+    await sendAlert('Stream not starting', [['Problem', `${misses} failed cycles in a row: ${what}`], ['Tab', `${ti.title || '?'} — ${ti.url}`]], j);
+  }
+  await patchJob(patch);
+}
+
 async function startJob(raw) {
   const job = await validate(raw);                      // validate first: a bad request must not kill a running job
   const old = await getJob();
@@ -285,13 +305,18 @@ async function startJob(raw) {
   await chrome.storage.session.set({ log: [] });
   const p = await ruleFor(job);
   if (raw && raw.freezeOnly) {                          // video already playing → straight to freeze detection
-    Object.assign(job, { freeze: true, startAt: Date.now() });
+    const ti1 = await tabInfo(job.tabId);
+    Object.assign(job, { freeze: true, startAt: Date.now(), pageUrl: ti1.url, misses: 0 });
     await setJob(job);
+    await log(`Monitoring tab: ${ti1.title || '?'} — ${ti1.url}`, 'info');
     await log(`Freeze detection only — ${p.name}`, 'head');
     if (!(await chrome.alarms.get('watch'))) chrome.alarms.create('watch', { periodInMinutes: 0.5 });
     await onSuccess(job);
     return;
   }
+  const ti0 = await tabInfo(job.tabId);
+  job.pageUrl = ti0.url; job.misses = 0;
+  await log(`Monitoring tab: ${ti0.title || '?'} — ${ti0.url}`, 'info');
   const pc = precheckTime(job.startAt);
   if (pc.at > Date.now() + 5000) job.precheckAt = pc.at;
   await setJob(job);
@@ -446,10 +471,19 @@ async function withDebugger(tabId, fn) {
 
 async function inject(tabId) {
   try { await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] }); }
-  catch (e) { await log(`Could not inject into tab: ${e.message}`, 'error'); }
+  catch (e) {
+    await log(`Could not inject into tab: ${e.message}`, 'error');
+    const j = await getJob();
+    if (j && j.tabId === tabId && ACTIVE.includes(j.phase)) {
+      await noteMiss(j, 'page could not be used: ' + e.message);
+      if (/error page|was removed/i.test(e.message) && j.pageUrl && /^https:/.test(j.pageUrl))
+        await chrome.tabs.update(tabId, { url: j.pageUrl }).catch(() => {});      // error page → open the stream page again
+    }
+  }
 }
 
 async function onSuccess(job) {
+  job.misses = 0;
   const rule = await ruleFor(job);
   if (job.freeze) {
     const fe = job.freezeEndAt !== undefined ? job.freezeEndAt : (rule.freeze.noEnd ? null : job.startAt + 6 * 3600_000);
@@ -587,9 +621,11 @@ async function watchdog() {
   if (job.phase === 'waiting') { if (now >= job.startAt) await beginMonitoring(); return; }
   if (job.phase === 'monitoring' && job.endAt && now > job.endAt) return finish(job, 'Schedule ended', 'ok');
   if (job.phase === 'monitoring' || job.phase === 'postclick') {
-    const limit = (job.refreshSec + job.loadWait + 90) * 1000;
+    const limit = (job.refreshSec + job.loadWait + 180) * 1000;   // a DAZN cycle also waits up to 45 s for the video
     if (now - job.lastActivity > limit) {
-      await log('Watchdog: page stopped responding — reloading', 'warn');
+      const tiw = await tabInfo(job.tabId);
+      await log(`Watchdog: page stopped responding — reloading (${tiw.url})`, 'warn');
+      await noteMiss(job, 'page stopped responding');
       await patchJob({ lastActivity: now });
       await chrome.tabs.reload(job.tabId).catch(() => {});
     }
@@ -658,6 +694,7 @@ async function handleContent(m, sender) {
   switch (m.type) {
     case 'getConfig': return { job: { ...job, fz: undefined }, rule };
     case 'beat': await patchJob({ lastActivity: Date.now() }); return {};
+    case 'miss': await noteMiss(job, 'video not playing'); return {};
     case 'log': await log(m.msg, ['ok', 'warn', 'error'].includes(m.level) ? m.level : 'info'); return {};
     case 'reload': if (job.phase === 'monitoring') { await patchJob({ lastActivity: Date.now() }); await chrome.tabs.reload(job.tabId); } return {};
     case 'end': if (job.phase === 'monitoring') await finish(job, 'Schedule ended', 'ok'); return {};

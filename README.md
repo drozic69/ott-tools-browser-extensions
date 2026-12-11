@@ -95,3 +95,9 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 
 ## v0.3.14
 - DAZN: after clicking "Join live" the extension now waits up to 45 s for the video to really play (it checked once after 10 s before; if DAZN needed longer the cycle counted as failed and the next refresh sent the page back to the menu).
+
+## v0.3.15
+- The log now shows which tab is monitored (title and address) at start, in watchdog messages and in alerts, so a job bound to the wrong tab is obvious.
+- Alert ("Stream not starting", at most every 30 min) after 5 failed cycles in a row (video not playing, page stopped responding, page could not be used). Before, a stream that never started could fail for hours without any alert.
+- When the tab shows a browser error page the extension opens the stream page again instead of only retrying.
+- Watchdog: the "page stopped responding" limit was too tight for a DAZN cycle (load wait + up to 45 s waiting for the video + refresh wait) and could reload the page in the middle of a cycle, sending it back to the menu. The limit is larger and the page script now sends heartbeats while it waits.
