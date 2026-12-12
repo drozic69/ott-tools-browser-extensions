@@ -522,6 +522,34 @@ async function pageHelpers(sel) {
   return out;
 }
 
+// v0.3.17: Prime Video "Live Content Information" dialog (Close player / Continue) covers the stream → click Continue.
+// Runs inside the page (all frames) – self-contained.
+function pageDismiss() {
+  const body = (document.body && document.body.innerText) || '';
+  if (!/Live Content Information/i.test(body)) return '';
+  const vis = e => e && e.getClientRects().length > 0;
+  const out = [];
+  try {
+    const lab = [...document.querySelectorAll('label,span,div,p')].filter(e => vis(e) && /^\s*don.t show this message again\s*$/i.test(e.textContent || '')).pop();
+    if (lab && !window.__ottNoShow) {
+      const inp = (lab.matches('label') && lab.querySelector('input[type=checkbox]')) || (lab.parentElement && lab.parentElement.querySelector('input[type=checkbox]'));
+      if (!inp || !inp.checked) { lab.click(); out.push("'Don't show again'"); }
+      window.__ottNoShow = true;
+    }
+  } catch { /* ignore */ }
+  const btn = [...document.querySelectorAll('button,[role=button]')].find(x => vis(x) && /^\s*continue\s*$/i.test(x.textContent || ''));
+  if (btn) { btn.click(); out.push('Continue'); }
+  return out.join(' + ');
+}
+async function dismissNotice(job, rule) {
+  if (!rule || !rule.dismissNotice) return;
+  try {
+    const res = await chrome.scripting.executeScript({ target: { tabId: job.tabId, allFrames: true }, func: pageDismiss });
+    const did = res.map(r => r.result).filter(Boolean)[0];
+    if (did) await log(`  ▶ closed the "Live Content Information" dialog (${did})`, 'ok');
+  } catch { /* page not ready */ }
+}
+
 async function probe(tabId, shadowHost) {
   try {
     const res = await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func: pageProbe, args: [shadowHost || ''] });
@@ -582,6 +610,8 @@ async function freezeTick() {
       if (did.length) await log(`  ▶ post-refresh actions: ${did.join(', ')}`, 'ok');
     } catch { /* page not ready – the next tick will retry */ }
   }
+
+  await dismissNotice(job, rule);
 
   if (CRASH_PREFIXES.some(p => (tab.url || '').startsWith(p))) {
     await log('⚠ Tab crashed — navigating back to the platform URL', 'warn');
@@ -696,6 +726,7 @@ async function handleContent(m, sender) {
     case 'getConfig': return { job: { ...job, fz: undefined }, rule };
     case 'beat': await patchJob({ lastActivity: Date.now() }); return {};
     case 'miss': await noteMiss(job, 'video not playing'); return {};
+    case 'dismissNotice': await dismissNotice(job, rule); return {};
     case 'log': await log(m.msg, ['ok', 'warn', 'error'].includes(m.level) ? m.level : 'info'); return {};
     case 'reload': if (job.phase === 'monitoring') { await patchJob({ lastActivity: Date.now() }); await chrome.tabs.reload(job.tabId); } return {};
     case 'end': if (job.phase === 'monitoring') await finish(job, 'Schedule ended', 'ok'); return {};

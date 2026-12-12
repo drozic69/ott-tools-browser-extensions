@@ -242,6 +242,7 @@
       if (rule.preClick && await preClick()) return;     // page navigates; next load continues
       const n = await doClicks();
       ok = n > 0;
+      if (ok && rule.dismissNotice) { await nap(4000); await send({ type: 'dismissNotice' }); }   // Prime: "Live Content Information" → Continue
       log(`${n}/${job.targets.length} clicks OK`, ok ? 'ok' : 'info');
     }
     if (stopped) return;

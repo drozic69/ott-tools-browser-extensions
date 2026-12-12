@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "platforms": [
     {
       "id": "prime-video-usa",
@@ -31,7 +31,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-it",
@@ -62,7 +63,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-br",
@@ -93,7 +95,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-uk",
@@ -125,7 +128,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-de",
@@ -157,7 +161,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-es",
@@ -188,7 +193,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-jp",
@@ -220,7 +226,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-mx",
@@ -251,7 +258,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-fr",
@@ -282,7 +290,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "prime-video-au",
@@ -314,7 +323,8 @@
         "parser": "amazon",
         "selector": "[data-testid=\"buy-box-msg\"]",
         "waitMs": 10000
-      }
+      },
+      "dismissNotice": true
     },
     {
       "id": "dazn-de",

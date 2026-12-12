@@ -104,3 +104,6 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 
 ## v0.3.16
 - If the monitored tab no longer exists (closed or replaced) the job now stops with an alert instead of showing "Monitoring" forever and reloading nothing.
+
+## v0.3.17
+- Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
