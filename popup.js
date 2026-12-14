@@ -419,6 +419,7 @@ async function setCompact(on) {
     a.download = `ott-monitor-log-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.txt`; a.click();
     $('sHistOut').textContent = `${history.length} lines exported`;
   });
+  $('sChangelog').addEventListener('click', () => { chrome.tabs.create({ url: chrome.runtime.getURL('CHANGELOG.txt') }); });
   $('sClearHist').addEventListener('click', async () => { try { await call('clearHistory'); $('sHistOut').textContent = 'History cleared'; } catch (e) { $('sHistOut').textContent = e.message; } });
   $('updDownload').addEventListener('click', async () => chrome.tabs.create({ url: (await loadSettings()).downloadUrl }));
   $('ipRefresh').addEventListener('click', fetchIp);

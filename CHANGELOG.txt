@@ -1,0 +1,157 @@
+OTT Monitor (Chrome / Edge extension) — Changelog
+=================================================
+
+Newest version first. The version number is the "version" in manifest.json
+(shown in the popup header). The extension is a port of the Python tool
+ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
+(The Python tool has its own CHANGELOG.txt.)
+
+
+v0.3.18 — Changelog included
+-----------------------------------------------------------------------
+- This changelog (CHANGELOG.txt) is part of the extension folder and of every
+  update, so it can be read after downloading. Settings → Updates → "Changelog"
+  opens it in a browser tab.
+- Update documentation (README) brought up to date.
+
+v0.3.17 — Prime Video: "Live Content Information" dialog
+-----------------------------------------------------------------------
+- Prime Video: the "Live Content Information" dialog (Close player / Continue)
+  covers the stream while the video keeps playing behind it, so it was captured
+  with the dialog on top. It is now closed automatically: "Continue" is clicked
+  and "Don't show this message again" is ticked. Checked 4 s after the click
+  cycle and on every freeze check. Text-based, not tested on the real page.
+- platforms.json version 3 (new flag dismissNotice on the Prime Video platforms).
+
+v0.3.16 — Job stops when the monitored tab is gone
+-----------------------------------------------------------------------
+- If the monitored tab no longer exists (closed or replaced), the job now stops
+  with an error alert instead of showing "Monitoring" forever and reloading
+  nothing.
+
+v0.3.15 — Tab information, failure alerts, error-page recovery
+-----------------------------------------------------------------------
+- The log shows which tab is monitored (title and address) at start, in watchdog
+  messages and in alerts, so a job bound to the wrong tab is obvious.
+- Alert "Stream not starting" (at most every 30 min) after 5 failed cycles in a
+  row (video not playing, page stopped responding, page could not be used).
+  Before, a stream that never started could fail for hours without any alert.
+- When the tab shows a browser error page the extension opens the stream page
+  again instead of only retrying.
+- Watchdog: the "page stopped responding" limit was too tight for a DAZN cycle
+  (load wait + up to 45 s waiting for the video + refresh wait) and could reload
+  the page in the middle of a cycle, sending it back to the menu. The limit is
+  larger and the page script now sends heartbeats while it waits.
+
+v0.3.14 — DAZN: wait for the video after "Join live"
+-----------------------------------------------------------------------
+- After clicking "Join live" the extension waits up to 45 s for the video to
+  really play (before, it checked once after 10 s; if DAZN needed longer the
+  cycle counted as failed and the next refresh sent the page back to the menu).
+  Python equivalent: v2.0.31.
+
+v0.3.13 — Repository name corrected
+-----------------------------------------------------------------------
+- Update address: github.com/drozic69/ott-tools-browser-extensions (a typo in
+  the repository name was fixed; stored settings with the typo are migrated).
+
+v0.3.12 — Update address moved to the new repository
+-----------------------------------------------------------------------
+- The update and download addresses now point to
+  github.com/drozic69/ott-tools-browser-extensions (extension files in the
+  repository root). Saved settings that still had the old address
+  (tampltor13/...) are moved to the new one automatically.
+- The channels list (channels.csv) still comes from the old repository.
+
+v0.3.11 — Lighter on slow PCs
+-----------------------------------------------------------------------
+- The persistent log is written at most once every 5 s (max 4000 lines).
+- The popup no longer refreshes when only the log history changes.
+
+v0.3.10 — New platform: Canal+
+-----------------------------------------------------------------------
+- Canal+ (https://www.canalplus.com/live/tab/direct/sport?channel=19, Chrome,
+  VPN country FR). No click is needed (the live page is expected to start by
+  itself, you must be signed in): the extension checks that the video plays and
+  starts freeze detection. When the video stalls it refreshes the page
+  (refresh-only recovery) and keeps going. Python equivalent: v2.0.30.
+- platforms.json version 2.
+
+v0.3.9 — Automatic updates
+-----------------------------------------------------------------------
+Two layers (the extension is loaded from a folder, so Chrome cannot replace its
+own files):
+1. Platform rules (selectors, timings, new platforms): platforms.json is
+   downloaded from the same GitHub folder as manifest.json once an hour. If its
+   "version" is higher than the bundled one it is used right away, no
+   reinstall. It is validated (https only, valid shape, < 1 MB) and only data is
+   used, never code.
+2. Whole extension (code changes): update_extension.bat downloads the GitHub zip
+   and copies the new files over the extension folder. The extension compares
+   the manifest.json on disk with the running version and reloads itself when it
+   is newer and no job is running. Can be scheduled (see README).
+
+v0.3.8 — Peacock profile, persistent log, SPOTV fallback
+-----------------------------------------------------------------------
+- Peacock: the profile chooser ("Ingrid") is also clicked at the start (before
+  it was only used after a freeze refresh), like the Python version. If no
+  chooser is shown the target is skipped.
+- Persistent log: every log line is also saved and survives browser restarts and
+  new jobs. Settings → Log history → "Export log (.txt)" saves it as a text file
+  (same layout as the Python logs.txt, local time), "Clear history" empties it.
+- SPOTV Now JP: if the Ctrl+click did not open a new tab, the post-click step
+  (confirm popup) is tried on the current page, like the Python version.
+
+v0.3.7 — DAZN: "Join live" + new platform DAZN US
+-----------------------------------------------------------------------
+- DAZN: when the event page has already started, DAZN shows "Join live" /
+  "Watch from start" and waits for a click. The extension now clicks "Join live"
+  (#joinLive or the button text) before checking that the video plays, then
+  waits. Applies to DAZN DE / ES / IT / US. Python equivalent: v2.0.29.
+- New platform: DAZN US (Chrome, VPN country US).
+
+v0.3.6 — NBA Docomo: page never scrolled
+-----------------------------------------------------------------------
+- NBA Docomo: the page is never scrolled (no scroll after click, no
+  scrollIntoView, no scroll to top). Space stays: it starts the player when the
+  video is NOT playing. If the LIVE click already started the stream (the
+  extension waits up to 5 s), the player click and Space are skipped so a
+  running stream is not paused. Python equivalent: v2.0.28.
+
+v0.3.5 — NBA Docomo: no 290 px scroll
+-----------------------------------------------------------------------
+- NBA Docomo: no 290 px scroll; if the LIVE click already starts the stream, the
+  player click and Space are skipped; a paused player is started with
+  video.play() instead of a second Space; the page is scrolled back to the top at
+  the end. Python equivalent: v2.0.27.
+
+v0.3.4 — Freeze detection never gives up
+-----------------------------------------------------------------------
+- Freeze detection never gives up before its end time: after 3 failed checks it
+  waits 2 minutes, sends an alert (at most every 30 min) and recovers again.
+  Python equivalent: v2.0.26.
+
+v0.3.3 — Prime Video AU
+-----------------------------------------------------------------------
+- New platform Prime Video AU (primevideo.com, Chrome, VPN check AU).
+- Scan: Amazon dates with the day first ("29 Jun 2026 3:10 PM AEDT") and
+  Australian time zones. Python equivalent: v2.0.25.
+
+v0.3.0 – v0.3.2 — Port of the Python tool
+-----------------------------------------------------------------------
+Detailed notes for these early versions were not recorded. The extension was
+built as a port of the Python tool (no Python, no Selenium, no chromedriver:
+it runs inside the normal browser) with:
+- Open window / Navigate / Close window, browser size SM/MD/LG, save and restore
+  position, Mute (mutes the tab), Compact view.
+- Scan with the per-platform date parsers (Prime, Stan, ESPN+, Viaplay DK,
+  generic) and scan offsets, Test targets, Inspector tab, Channels tab.
+- Freeze detection (freeze only / until end time), IP and country in the header.
+- Pre-check (2 h before, or 23:00 the evening before for starts 00:00–04:59):
+  browser, VPN country, page health; "Run pre-check now" in Settings.
+- Alerts: desktop notification and e-mail through a webhook
+  (apps-script-mail.gs); an alert is also sent when monitoring or freeze
+  detection stops with an error.
+- Update check (badge "NEW" + notification + download link).
+- Trusted clicks through the debugger API; SPOTV Now JP Ctrl+click and new-tab
+  follow-up.

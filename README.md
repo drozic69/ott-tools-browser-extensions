@@ -19,6 +19,7 @@ Port of `ott_autoclicker.py`. No Python, no Selenium, no chromedriver: it runs i
 | `background.js` | Scheduling, validation, freeze detection |
 | `content.js` | Runs in the page: finds elements and clicks |
 | `popup.*` | UI |
+| `CHANGELOG.txt` | Full list of changes per version (Settings → Updates → Changelog opens it) |
 
 ## Feature parity with the Python tool (v0.3.0)
 | Python tool | Extension |
@@ -69,7 +70,7 @@ Tencent, Dailymotion, Teleantillas, Fubo and Hotstar have no built-in click targ
 
 ## v0.3.8
 - Peacock: the profile chooser ("Ingrid") is now clicked at the start as well (before it was only used after a freeze refresh), like the Python version. If no chooser is shown the target is simply skipped.
-- Persistent log: every log line is also saved (last 6000 lines) and survives browser restarts and new jobs. Settings → Log history → "Export log (.txt)" saves it as a text file (same layout as the Python logs.txt, local time), "Clear history" empties it.
+- Persistent log: every log line is also saved (last 4000 lines) and survives browser restarts and new jobs. Settings → Log history → "Export log (.txt)" saves it as a text file (same layout as the Python logs.txt, local time), "Clear history" empties it.
 - SPOTV Now JP: if the Ctrl+click did not open a new tab, the post-click step (confirm popup) is now tried on the current page, like the Python version (before the job ended without it).
 
 ## v0.3.9 — automatic updates
@@ -107,3 +108,6 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 
 ## v0.3.17
 - Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
+
+## v0.3.18
+- Full English changelog (`CHANGELOG.txt`) added; it ships with every update and opens from Settings → Updates → Changelog.
