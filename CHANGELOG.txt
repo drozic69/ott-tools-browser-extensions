@@ -28,6 +28,11 @@ v0.3.19 — Docomo click that misses the visible area, honest failure, notificat
 - Settings → Alerts: new option "Keep the notification on screen until it is
   closed". Off by default, so a desktop notification disappears by itself and
   no longer stays over the recorded area. Switch it on to get the old behaviour.
+- apps-script-mail.gs (template for e-mail alerts) is stricter: it now refuses
+  every request until a SECRET (sent as ?key=...) and a list of ALLOWED_TO
+  recipients are filled in, so nobody who learns the web-app URL can send mail
+  through it. The extension itself is unchanged by this; anybody who already
+  deployed the old script should replace it and redeploy.
 - Unchanged on purpose: freeze detection still ends 6 h after the start unless
   "Freeze detection until" is filled in.
 

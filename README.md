@@ -36,7 +36,7 @@ Port of `ott_autoclicker.py`. No Python, no Selenium, no chromedriver: it runs i
 | IP label | IP + country in the header (↻ refresh) |
 | Compact | **Compact** button |
 | Pre-check (2 h before / 23:00 night before): browser, VPN country, page health | Same schedule and checks; **Run pre-check now** in Settings |
-| E-mail alerts (SMTP) | Extensions cannot use SMTP → **desktop notification** + **e-mail through a webhook**. Ready script: `apps-script-mail.gs` (Google Apps Script, free). Extra: an alert is also sent when monitoring/freeze detection stops with an error. |
+| E-mail alerts (SMTP) | Extensions cannot use SMTP → **desktop notification** + **e-mail through a webhook**. Ready script: `apps-script-mail.gs` (Google Apps Script, free; it refuses requests until a secret key and the allowed recipients are set). Extra: an alert is also sent when monitoring/freeze detection stops with an error. |
 | Auto-update from GitHub | Extensions cannot replace their own files → **update check**: badge "NEW" + notification + download link. Expects the extension in the repo folder `extension/` (Settings → Version file). |
 | SPOTV JP Ctrl+click | Ctrl+click via trusted input, then follows the new tab |
 | SPOTV ID hide controls | Mouse moved onto the page header after the click (trusted input) |
@@ -112,6 +112,7 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 ## v0.3.19
 - Docomo (and any platform with `noScroll`): if the click point is outside the visible part of the window the page is scrolled into view for the click and put back afterwards; one plain DOM click is tried if the target is still missing; the log shows the click point, window size and any covering element.
 - No "Playback started" when there is no video element after the clicks: the cycle counts as failed and repeats.
+- `apps-script-mail.gs` now requires a SECRET (`?key=`) and an `ALLOWED_TO` recipient list.
 - Settings → Alerts: "Keep the notification on screen until it is closed" (off by default).
 
 ## v0.3.18
