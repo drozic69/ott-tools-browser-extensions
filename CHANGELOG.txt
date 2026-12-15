@@ -7,6 +7,30 @@ ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
 (The Python tool has its own CHANGELOG.txt.)
 
 
+v0.3.19 — Docomo click that misses the visible area, honest failure, notifications
+-----------------------------------------------------------------------
+- Click on platforms that must not move the page (Docomo): before clicking, the
+  extension checks that the middle of the target lies inside the visible part of
+  the window. If it does not, the page is scrolled just enough to bring the
+  target into view, the click is made, and the page (also inner scroll
+  containers) is put back where it was, so the recorded area does not change.
+  Cause found 14–15 Dec: the button sat on the bottom edge of a small window,
+  the click landed outside the visible area, and the log still said "clicked".
+- If the target (video) is still missing after the click, the click is repeated
+  once as a plain DOM click (like the Python version's JavaScript fallback).
+- The log now shows where the click was made, the window size and, if
+  something covers the target, what covers it
+  ("click point (x, y) · window W×H · OUTSIDE the visible area").
+- No more false "▶ Playback started": if there is no video element at all after
+  the click and the retries, the cycle counts as a failed cycle (page is
+  refreshed and the clicks are repeated; the "Stream not starting" alert
+  works as before) instead of going on to freeze detection.
+- Settings → Alerts: new option "Keep the notification on screen until it is
+  closed". Off by default, so a desktop notification disappears by itself and
+  no longer stays over the recorded area. Switch it on to get the old behaviour.
+- Unchanged on purpose: freeze detection still ends 6 h after the start unless
+  "Freeze detection until" is filled in.
+
 v0.3.18 — Changelog included
 -----------------------------------------------------------------------
 - This changelog (CHANGELOG.txt) is part of the extension folder and of every

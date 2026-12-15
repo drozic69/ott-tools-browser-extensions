@@ -109,5 +109,10 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 ## v0.3.17
 - Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
 
+## v0.3.19
+- Docomo (and any platform with `noScroll`): if the click point is outside the visible part of the window the page is scrolled into view for the click and put back afterwards; one plain DOM click is tried if the target is still missing; the log shows the click point, window size and any covering element.
+- No "Playback started" when there is no video element after the clicks: the cycle counts as failed and repeats.
+- Settings → Alerts: "Keep the notification on screen until it is closed" (off by default).
+
 ## v0.3.18
 - Full English changelog (`CHANGELOG.txt`) added; it ships with every update and opens from Settings → Updates → Changelog.

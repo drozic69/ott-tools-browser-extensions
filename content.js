@@ -61,20 +61,52 @@
   }
 
   // ── actions ─────────────────────────────────────────────────────
+  // noScroll platforms (Docomo) never move the page – except when the click point lies outside the visible area:
+  // then the target is scrolled into view for the click and the page is put back afterwards.
+  function scrollState(el) {
+    const list = [[window, window.scrollX, window.scrollY]];
+    for (let n = el.parentElement; n; n = n.parentElement)
+      if (n.scrollHeight > n.clientHeight || n.scrollWidth > n.clientWidth) list.push([n, n.scrollLeft, n.scrollTop]);
+    return list;
+  }
+  function putBack(list) {
+    for (const [n, x, y] of list) { try { if (n === window) window.scrollTo(x, y); else { n.scrollLeft = x; n.scrollTop = y; } } catch { /* ignore */ } }
+  }
   async function clickEl(el) {
-    if (!rule.noScroll) el.scrollIntoView({ block: 'center', inline: 'center' });   // noScroll (Docomo): never move the page
-    if (rule.forceJsClick) {
-      if (rule.dispatchClick) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-      else el.click();
-      return 'js';
+    let saved = null;
+    if (!rule.noScroll) el.scrollIntoView({ block: 'center', inline: 'center' });
+    else {
+      const r0 = el.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+      const inView = cx > 2 && cy > 2 && cx < window.innerWidth - 2 && cy < window.innerHeight - 2;
+      let info = `click point (${Math.round(cx)}, ${Math.round(cy)}) · window ${window.innerWidth}×${window.innerHeight}`;
+      try {
+        const top = inView ? document.elementFromPoint(cx, cy) : null;
+        if (top && !el.contains(top) && !top.contains(el)) info += ` · covered by <${top.tagName.toLowerCase()}${top.className && typeof top.className === 'string' ? '.' + top.className.trim().split(/\s+/)[0] : ''}>`;
+      } catch { /* ignore */ }
+      log(inView ? info : `${info} · OUTSIDE the visible area`, inView ? 'info' : 'warn');
+      if (!inView) {
+        saved = scrollState(el);
+        el.scrollIntoView({ block: 'center', inline: 'center' });
+        await sleep(300);
+        log('↕ scrolled the target into view for the click — page is put back afterwards', 'info');
+      }
     }
-    if (job.trusted) {                                   // real mouse event through the debugger API
-      const r = el.getBoundingClientRect();
-      const t = await send({ type: 'trustedClick', x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), mods: rule.ctrlClick ? 2 : 0 });
-      if (t && t.ok) return rule.ctrlClick ? 'trusted ctrl' : 'trusted';
+    try {
+      if (rule.forceJsClick) {
+        if (rule.dispatchClick) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        else el.click();
+        return 'js';
+      }
+      if (job.trusted) {                                   // real mouse event through the debugger API
+        const r = el.getBoundingClientRect();
+        const t = await send({ type: 'trustedClick', x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), mods: rule.ctrlClick ? 2 : 0 });
+        if (t && t.ok) return rule.ctrlClick ? 'trusted ctrl' : 'trusted';
+      }
+      el.click();
+      return 'dom';
+    } finally {
+      if (saved) { await sleep(500); putBack(saved); }
     }
-    el.click();
-    return 'dom';
   }
 
   async function pressKey(key) {
@@ -107,6 +139,7 @@
     let ok = 0;
     const targets = job.targets, last = targets.length - 1;
     const keyLast = !!rule.keyPressLast;                 // key only after the LAST target (e.g. Docomo player)
+    let prevEl = null, retried = false;
     if (rule.keyPress && !keyLast && rule.scrollAfter) { window.scrollBy(0, rule.scrollAfter); await sleep(500); }
     for (let i = 0; i < targets.length; i++) {
       const t = targets[i];
@@ -116,12 +149,18 @@
         for (let w = 0; w < 5 && !up; w++) { await sleep(1000); up = playState() === 'playing'; }   // up to ~5 s for the stream to start
         if (up) { log(`▶ video already playing — skipping ${targets.length - i} remaining step(s)`, 'ok'); ok += targets.length - i; break; }
       }
-      const el = await waitFor(t, 8000, !rule.forceJsClick);
+      let el = await waitFor(t, 8000, !rule.forceJsClick);
+      if (!el && rule.noScroll && i > 0 && prevEl && !retried && !stopped) {   // the click did nothing → try a plain DOM click once
+        retried = true;
+        log('target not found after the click — retrying once with a DOM click', 'warn');
+        try { prevEl.click(); } catch { /* ignore */ }
+        el = await waitFor(t, 8000, !rule.forceJsClick);
+      }
       if (!el) {
         log(`not found: ${t}`, 'warn');
         if (rule.stopOnMiss) break;                      // later targets make no sense without this one
       } else {
-        const how = await clickEl(el); ok++;
+        const how = await clickEl(el); ok++; prevEl = el;
         const sendKey = rule.keyPress && (!keyLast || i === last);
         if (sendKey) {
           await sleep(300);
@@ -147,12 +186,12 @@
     if (!vs.length) return 'none';
     return vs.some(v => !v.paused && !v.ended && v.readyState > 2) ? 'playing' : 'paused';
   }
-  async function ensurePlaying() {
+  async function ensurePlaying() {                       // returns 'playing' | 'paused' | 'none' | 'stopped'
     const tries = 3;
     for (let n = 1; n <= tries; n++) {
-      if (!(await nap(3000))) return;
+      if (!(await nap(3000))) return 'stopped';
       const st = playState();
-      if (st === 'playing') { log('▶ video playing ✓', 'ok'); return; }
+      if (st === 'playing') { log('▶ video playing ✓', 'ok'); return 'playing'; }
       if (st === 'none') { log(`waiting for the video element (${n}/${tries})`); continue; }
       log(`video not playing — nudging (${n}/${tries})`, 'warn');
       if (rule.keyPress) await pressKey(rule.keyPress);
@@ -165,10 +204,12 @@
         }
       }
     }
-    if (!(await nap(3000))) return;
-    if (playState() === 'playing') log('▶ video playing ✓', 'ok');
+    if (!(await nap(3000))) return 'stopped';
+    const fin = playState();
+    if (fin === 'playing') log('▶ video playing ✓', 'ok');
     else log('✗ video still not playing after retries', 'error');
     if (rule.scrollTopAfter) { window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; }
+    return fin;
   }
 
   async function preClick() {                            // e.g. login flow; returns true if we navigated away
@@ -248,8 +289,16 @@
     if (stopped) return;
     if (!ok) await send({ type: 'miss' });                // counted by the background: alert after several failed cycles in a row
 
+    if (ok && rule.playVerify && !rule.videoDetect) {
+      const st = await ensurePlaying();
+      if (stopped) return;
+      if (st === 'none') {                                // no video element at all → the click did not start the player: count a miss, refresh and try again
+        ok = false;
+        await send({ type: 'miss' });
+      }
+    }
+
     if (ok) {
-      if (rule.playVerify && !rule.videoDetect) { await ensurePlaying(); if (stopped) return; }
       if (rule.hideControls) {                           // move the mouse onto the page header so the player controls hide
         const h = document.querySelector(rule.hideControls);
         if (h && job.trusted) {

@@ -22,7 +22,7 @@ const hhmm = t => { const d = new Date(t); return `${pad2(d.getHours())}:${pad2(
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const DEFAULT_SETTINGS = {
-  notify: true, webhookUrl: '', mailTo: '',
+  notify: true, notifySticky: false, webhookUrl: '', mailTo: '',
   updateUrl: 'https://raw.githubusercontent.com/drozic69/ott-tools-browser-extensions/main/manifest.json',
   downloadUrl: 'https://github.com/drozic69/ott-tools-browser-extensions/archive/refs/heads/main.zip',
 };
@@ -61,7 +61,7 @@ async function sendAlert(title, rows, job) {
   if (s.notify) {
     try {
       await chrome.notifications.create('', {
-        type: 'basic', iconUrl: 'icons/icon128.png', priority: 2, requireInteraction: true,
+        type: 'basic', iconUrl: 'icons/icon128.png', priority: 2, requireInteraction: !!s.notifySticky,
         title: `OTT Monitor — ${title}`, message: `${name}: ${rows.map(r => `${r[0]}: ${r[1]}`).join(' | ')}`.slice(0, 300),
       });
     } catch { /* notifications blocked by the OS – ignore */ }

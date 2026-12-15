@@ -311,13 +311,13 @@ async function loadChannels() {
 
 // ── Settings (alerts, updates) ──────────────────────────────────
 const DEFAULTS = {
-  notify: true, webhookUrl: '', mailTo: '',
+  notify: true, notifySticky: false, webhookUrl: '', mailTo: '',
   updateUrl: 'https://raw.githubusercontent.com/drozic69/ott-tools-browser-extensions/main/manifest.json',
   downloadUrl: 'https://github.com/drozic69/ott-tools-browser-extensions/archive/refs/heads/main.zip',
 };
 async function loadSettings() {
   const s = { ...DEFAULTS, ...((await chrome.storage.local.get('settings')).settings || {}) };
-  $('sNotify').checked = s.notify; $('sHook').value = s.webhookUrl; $('sMailTo').value = s.mailTo;
+  $('sNotify').checked = s.notify; $('sSticky').checked = !!s.notifySticky; $('sHook').value = s.webhookUrl; $('sMailTo').value = s.mailTo;
   $('sUpd').value = s.updateUrl; $('sDl').value = s.downloadUrl;
   return s;
 }
@@ -339,7 +339,7 @@ async function saveSettings(e) {
     if (origins.length && !(await chrome.permissions.request({ origins }))) throw new Error('Permission for the webhook address was not granted');
     const mailTo = $('sMailTo').value.trim();
     if (hook && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mailTo)) throw new Error('Enter the e-mail address alerts should go to');
-    await chrome.storage.local.set({ settings: { notify: $('sNotify').checked, webhookUrl: hook, mailTo, updateUrl: upd, downloadUrl: dl } });
+    await chrome.storage.local.set({ settings: { notify: $('sNotify').checked, notifySticky: $('sSticky').checked, webhookUrl: hook, mailTo, updateUrl: upd, downloadUrl: dl } });
     $('sOk').textContent = 'Saved ✓'; $('sOk').hidden = false;
   } catch (err) { showErr(err.message, 'sErr'); }
 }
