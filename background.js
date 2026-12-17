@@ -641,6 +641,21 @@ function pageVideoSpot() {                                  // runs in the page
   return { cx: Math.round(cl(r.left + r.width / 2, 2, innerWidth - 2)), cy: Math.round(cl(r.top + r.height / 2, 2, innerHeight - 2)),
            ax: Math.round(cl(r.left + 20, 2, innerWidth - 2)), ay: Math.round(r.top > 40 ? r.top - 25 : 3) };
 }
+function pageErrorShown(sel) {                              // runs in the page: is a (visible) player error message on the page?
+  try {
+    const r = document.evaluate(sel, document, null, 7, null);
+    for (let i = 0; i < r.snapshotLength; i++) { const e = r.snapshotItem(i); if (e && e.getClientRects().length > 0) return true; }
+  } catch { /* bad selector */ }
+  return false;
+}
+async function playerError(job, rule) {
+  const f = rule.freeze || {};
+  if (!f.extras || !f.errorSelector) return false;
+  try {
+    const res = await chrome.scripting.executeScript({ target: { tabId: job.tabId, allFrames: true }, func: pageErrorShown, args: [f.errorSelector] });
+    return res.some(r => r.result === true);
+  } catch { return false; }
+}
 async function parkMouse(job, rule) {
   if (!rule.wakeControls || !job.trusted) return;
   try {
@@ -738,11 +753,13 @@ async function freezeTick() {
     fz.prev = null; fz.hold = Date.now() + FREEZE_SETTLE_MS; await setJob(job); return;
   }
 
-  const t = await probe(job.tabId, rule.freeze.shadowHost);
+  let t = await probe(job.tabId, rule.freeze.shadowHost);
+  const errShown = await playerError(job, rule);        // Sky: "An error has occured. Please refresh the player" can sit on top of a video element that still reports time
+  if (errShown) t = null;
   if (t === null) {
     const xt = !!(rule.freeze && rule.freeze.extras);   // counter + alert only for platforms that ask for it (Sky Sports+)
     fz.noVid = xt ? (fz.noVid || 0) + 1 : 0;
-    await log(`⚠ No video element found — refreshing${fz.noVid >= 2 ? ` (${fz.noVid} in a row)` : ''}`, 'warn');
+    await log(`⚠ ${errShown ? 'The player shows an error message' : 'No video element found'} — refreshing${fz.noVid >= 2 ? ` (${fz.noVid} in a row)` : ''}`, 'warn');
     if (xt && fz.noVid >= NOVID_ALERT_AFTER && (!fz.noVidAlertAt || Date.now() - fz.noVidAlertAt > 30 * 60_000)) {
       fz.noVidAlertAt = Date.now();
       const ti = await tabInfo(job.tabId);

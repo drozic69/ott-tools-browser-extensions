@@ -1179,7 +1179,8 @@
         "liveSelector": "//button[@id=\"play-pause-btn\" and translate(@aria-label,\"PLAY\",\"play\")=\"play\"]",
         "liveTrusted": true,
         "settleSec": 30,
-        "extras": true
+        "extras": true,
+        "errorSelector": "//*[text()[contains(translate(.,\"REFSHPLAYE\",\"refshplaye\"),\"refresh the player\")]]"
       },
       "scanOffset": 60,
       "windowSize": "SM",

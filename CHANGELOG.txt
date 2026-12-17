@@ -27,6 +27,11 @@ v0.3.20 — Sky Sports+
 - Sky Sports+: the player autoplays after a refresh and keeps its overlay (title card, big pause
   button, controls) until the mouse touches it. When the video runs, the mouse is moved over the
   player and then away from it (log: "mouse moved over the player and away"), so the controls hide.
+- Sky Sports+: the page can show "An error has occured. Please refresh the player to try again."
+  while a video element behind it still reports a running time, so freeze detection said
+  "video OK". The monitor now also looks for that message on every check; if it is visible it
+  refreshes the page and starts the play-button loop (log: "The player shows an error message -
+  refreshing"). It counts for the 4-in-a-row alert like a missing video.
 - All other platforms (DAZN, Docomo, ...) behave exactly as in 0.3.19.
 
 
