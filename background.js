@@ -8,6 +8,7 @@ const FREEZE_CHECK_MIN = 0.5;        // alarms minimum period = 30 s
 const FREEZE_SETTLE_MS = 60_000;     // wait after a refresh before sampling again
 const FREEZE_MIN_ADVANCE = 15;       // video must advance this many seconds per 30 s
 const MAX_ZERO = 3;
+const NOVID_ALERT_AFTER = 4;          // refreshes in a row without any <video> before an alert is sent
 const LOG_MAX = 150;
 const CRASH_PREFIXES = ['chrome-error://', 'edge://crashedtab', 'chrome://crashedtab', 'about:neterror'];
 const SELECTOR_TYPES = ['xpath', 'css', 'id', 'class'];
@@ -541,6 +542,94 @@ function pageDismiss() {
   if (btn) { btn.click(); out.push('Continue'); }
   return out.join(' + ');
 }
+// ── v0.3.20: look for the "Join live" / "Play" button every few seconds after a refresh instead of waiting a fixed time ──
+function pageLivePoint(sel) {                              // runs in the page: centre of the live/play button, or null
+  try {
+    const e = document.evaluate(sel, document, null, 9, null).singleNodeValue;
+    if (!e || e.getClientRects().length === 0) return null;
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    const x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2);
+    if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { e.scrollIntoView({ block: 'center', inline: 'center' }); return null; }   // next poll sees it in view
+    return { x, y };
+  } catch { return null; }
+}
+async function trustedClickAt(tabId, x, y) {
+  await withDebugger(tabId, async target => {
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased'])
+      await chrome.debugger.sendCommand(target, 'Input.dispatchMouseEvent',
+        { type, x, y, modifiers: 0, button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: type === 'mouseMoved' ? 0 : 1 });
+  });
+}
+const settleMs = rule => (rule && rule.freeze && Number(rule.freeze.settleSec) > 0 ? Number(rule.freeze.settleSec) * 1000 : FREEZE_SETTLE_MS);
+const POLL_MS = 3000;
+// Only for rules that have a button to press after the refresh (DAZN joinLive, or freeze.liveTrusted). Returns true when it clicked.
+async function quickActions(job, rule, maxMs) {
+  const f = rule.freeze || {};
+  if (!f.extras || !(rule.joinLive || (f.liveTrusted && f.liveSelector))) return false;   // v0.3.20: only platforms that ask for it (freeze.extras) – Sky Sports+
+  const t0 = Date.now();
+  while (Date.now() - t0 < maxMs) {
+    await sleep(POLL_MS);
+    const cur = await getJob();
+    if (!cur || cur.phase !== 'freeze' || cur.tabId !== job.tabId) return false;      // stopped / replaced meanwhile
+    try {
+      const did = [];
+      if (f.liveTrusted && f.liveSelector) {
+        const res = await chrome.scripting.executeScript({ target: { tabId: job.tabId }, func: pageLivePoint, args: [f.liveSelector] });
+        const pt = res && res[0] && res[0].result;
+        if (pt) {
+          if (cur.trusted) { await trustedClickAt(job.tabId, pt.x, pt.y); did.push('play button (trusted click)'); }
+          else {
+            const r2 = await chrome.scripting.executeScript({ target: { tabId: job.tabId }, func: pageHelpers, args: [{ profile: '', live: f.liveSelector, unmute: '' }] });
+            if (r2.some(r => (r.result || []).includes('live'))) did.push('play button');
+          }
+        }
+      } else {
+        const r2 = await chrome.scripting.executeScript({ target: { tabId: job.tabId, allFrames: true }, func: pageHelpers, args: [{ profile: '', live: '', unmute: '' }] });
+        if (r2.some(r => (r.result || []).includes('joinLive'))) did.push('Join live');
+      }
+      if (did.length) {
+        const secs = Math.round((Date.now() - t0) / 1000);
+        await log(`  ▶ ${did.join(', ')} appeared ${secs} s after the refresh and was clicked`, 'ok');
+        const j2 = (await getJob()) || cur;
+        if (j2.fz) { j2.fz.helpers = false; j2.fz.hold = Date.now() + 25_000; await setJob(j2); }   // give the player ~25 s to start before sampling
+        return true;
+      }
+    } catch { /* page still loading – try again */ }
+  }
+  return false;
+}
+
+// ── v0.3.20: write VPN / IP changes into the log while the stream is monitored (no extra alerts unless the country is wrong) ──
+const IP_EVERY_MS = 10 * 60_000;
+async function ipWatch(job, rule) {
+  if (!(rule.freeze && rule.freeze.extras)) return;     // only platforms that ask for it (Sky Sports+)
+  const fz = job.fz, now = Date.now();
+  if (fz.ipAt && now - fz.ipAt < IP_EVERY_MS) return;
+  fz.ipAt = now;
+  let d = null;
+  try { d = await (await fetch('https://ipinfo.io/json', { cache: 'no-store', signal: AbortSignal.timeout(10_000) })).json(); } catch { /* handled below */ }
+  if (!d || !d.ip) {
+    fz.ipFail = (fz.ipFail || 0) + 1;
+    if (fz.ipFail === 2) await log('🌐 IP check failed twice in a row — the VPN/proxy or the network may be down', 'warn');
+  } else {
+    const key = `${d.ip}|${d.country}`;
+    if (fz.ipFail >= 2) await log(`🌐 IP check works again — ${d.ip} | ${d.city}, ${d.country}`, 'ok');
+    fz.ipFail = 0;
+    if (fz.ipKey === undefined) await log(`🌐 Browser IP: ${d.ip} | ${d.city}, ${d.country} (checked every 10 min, only changes are logged)`);
+    else if (key !== fz.ipKey) await log(`🌐 IP/VPN CHANGED: ${fz.ipKey.replace('|', ' / ')} → ${d.ip} | ${d.city}, ${d.country}`, 'warn');
+    fz.ipKey = key;
+    if (rule.vpnCountry && String(d.country || '').toUpperCase() !== rule.vpnCountry.toUpperCase()) {
+      await log(`🔴 VPN WRONG COUNTRY — expected ${rule.vpnCountry}, got ${d.country} (IP: ${d.ip})`, 'error');
+      if (!fz.ipAlertAt || now - fz.ipAlertAt > 30 * 60_000) {
+        fz.ipAlertAt = now;
+        await sendAlert('VPN Wrong Country', [['Required country', rule.vpnCountry], ['Browser IP', `${d.ip} | ${d.city}, ${d.country}`], ['When', 'during monitoring']], job);
+      }
+    }
+  }
+  await setJob(job);
+}
+
 async function dismissNotice(job, rule) {
   if (!rule || !rule.dismissNotice) return;
   try {
@@ -565,9 +654,13 @@ async function recover(job, rule) {
     await setJob(job);
     await log('Restarting click monitoring to recover playback…', 'warn');
   } else {
-    job.fz.hold = Date.now() + FREEZE_SETTLE_MS; job.fz.helpers = true;
+    const settle = settleMs(rule);
+    job.fz.hold = Date.now() + settle; job.fz.helpers = true;
     await setJob(job);
-    await log('↺ Refreshed — waiting 60 s for the video to reload', 'warn');
+    await log(`↺ Refreshed — waiting ${Math.round(settle / 1000)} s for the video to reload`, 'warn');
+    await chrome.tabs.reload(job.tabId).catch(() => {});
+    await quickActions(job, rule, settle);              // clicks Join live / Play as soon as it shows up (needs a rule with that button)
+    return;
   }
   await chrome.tabs.reload(job.tabId).catch(() => {});
 }
@@ -592,6 +685,7 @@ async function freezeTick() {
   if (!job || job.phase !== 'freeze') return;
   const rule = await ruleFor(job), fz = job.fz;
   if (job.freezeEndAt && Date.now() >= job.freezeEndAt) return finish(job, 'Freeze detection: end time reached');
+  await ipWatch(job, rule).catch(() => {});
   if (Date.now() < fz.hold) return;
   if (fz.pendingRecover) { fz.pendingRecover = false; await setJob(job); return recover(job, rule); }
 
@@ -620,7 +714,19 @@ async function freezeTick() {
   }
 
   const t = await probe(job.tabId, rule.freeze.shadowHost);
-  if (t === null) { await log('⚠ No video element found — refreshing', 'warn'); return recover(job, rule); }
+  if (t === null) {
+    const xt = !!(rule.freeze && rule.freeze.extras);   // counter + alert only for platforms that ask for it (Sky Sports+)
+    fz.noVid = xt ? (fz.noVid || 0) + 1 : 0;
+    await log(`⚠ No video element found — refreshing${fz.noVid >= 2 ? ` (${fz.noVid} in a row)` : ''}`, 'warn');
+    if (xt && fz.noVid >= NOVID_ALERT_AFTER && (!fz.noVidAlertAt || Date.now() - fz.noVidAlertAt > 30 * 60_000)) {
+      fz.noVidAlertAt = Date.now();
+      const ti = await tabInfo(job.tabId);
+      await log(`⛔ ${fz.noVid} refreshes in a row without a video — the page may be broken on the platform's side`, 'error');
+      await sendAlert('Stream not recovering', [['Problem', `${fz.noVid} refreshes in a row and still no video on the page`], ['Tab', `${ti.title || '?'} — ${ti.url}`], ['Action', 'Still refreshing until the freeze end time']], job);
+    }
+    return recover(job, rule);
+  }
+  fz.noVid = 0;
 
   if (fz.prev === null) {
     if (t === 0) {

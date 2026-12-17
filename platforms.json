@@ -1153,6 +1153,37 @@
       "scanOffset": 60,
       "windowSize": "SM",
       "vpnCountry": "FR"
+    },
+    {
+      "id": "sky-sports-plus",
+      "name": "Sky Sports+",
+      "url": "https://www.skysports.com/watch/sky-sports-plus",
+      "origins": [
+        "https://*.skysports.com/*"
+      ],
+      "browser": "Edge",
+      "selectorType": "xpath",
+      "targets": [],
+      "refreshFirst": true,
+      "loadWait": 30,
+      "clickDelay": 1,
+      "keyword": false,
+      "videoDetect": {
+        "mode": "playing",
+        "key": ""
+      },
+      "freeze": {
+        "default": true,
+        "noEnd": true,
+        "recovery": "refreshOnly",
+        "liveSelector": "//button[@id=\"play-pause-btn\" and translate(@aria-label,\"PLAY\",\"play\")=\"play\"]",
+        "liveTrusted": true,
+        "settleSec": 30,
+        "extras": true
+      },
+      "scanOffset": 60,
+      "windowSize": "SM",
+      "vpnCountry": "GB"
     }
   ]
 }

@@ -109,6 +109,13 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 ## v0.3.17
 - Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
 
+## v0.3.20
+- **Sky Sports+** added (24/7). After each refresh it waits 30 s, clicks the play button
+  (`#play-pause-btn`, only when it says "play") and refreshes again if there is still no video.
+  For Sky only: the button is found within 3 s, IP/VPN changes are logged every 10 min,
+  and an alert is sent after 4 refreshes in a row without a video.
+- All other platforms are unchanged.
+
 ## v0.3.19
 - Docomo (and any platform with `noScroll`): if the click point is outside the visible part of the window the page is scrolled into view for the click and put back afterwards; one plain DOM click is tried if the target is still missing; the log shows the click point, window size and any covering element.
 - No "Playback started" when there is no video element after the clicks: the cycle counts as failed and repeats.

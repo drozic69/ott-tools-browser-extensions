@@ -249,7 +249,10 @@
     if (!sel) return;
     try {
       const el = document.evaluate(sel, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-      if (el && shown(el)) { el.click(); log('clicked live dialog', 'ok'); }
+      if (el && shown(el)) {
+        if (rule.freeze.liveTrusted) { const how = await clickEl(el); log(`clicked the play button (${how})`, 'ok'); return true; }   // v0.3.20: real click, e.g. Sky Sports+
+        else { el.click(); log('clicked live dialog', 'ok'); }
+      }
     } catch { /* ignore */ }
   }
 
@@ -269,8 +272,8 @@
 
     let ok = false;
     if (rule.videoDetect) {
-      await liveDialog();
-      if (rule.joinLive && await joinLive()) {            // DAZN needs a while to start the stream after the click:
+      const playClicked = await liveDialog();
+      if ((rule.joinLive && await joinLive()) || playClicked) {   // DAZN / Sky need a while to start the stream after the click:
         for (let t = 0; t < 45000 && !videoPlaying(rule.videoDetect.mode); t += 2000) {   // wait up to 45 s for it before judging
           if (!(await nap(2000))) return;
           if (t % 10000 === 0) await send({ type: 'beat' });                               // the watchdog must not think we are stuck

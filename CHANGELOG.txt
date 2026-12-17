@@ -7,6 +7,26 @@ ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
 (The Python tool has its own CHANGELOG.txt.)
 
 
+v0.3.20 — Sky Sports+
+-----------------------------------------------------------------------
+- NEW platform "Sky Sports+" (24/7 stream, https://www.skysports.com/watch/sky-sports-plus):
+  after every refresh it waits 30 s, looks for the player's play button
+  (#play-pause-btn, only while its aria-label says "play" - so a running video is
+  never paused), clicks it with a real (trusted) click and checks the video.
+  If there is still no video it refreshes again, and again, until the stream plays.
+  Freeze detection has no automatic end for this platform (24/7).
+  Not tested on the real site - only on a page built like the one in the screenshot.
+- Sky Sports+ only (switched on by "extras" in its freeze rule in platforms.json):
+  * the play button is looked for every 3 s after a refresh and clicked as soon as it shows up
+    (log: "play button (trusted click) appeared 12 s after the refresh and was clicked");
+  * the browser's IP address and country are written to the log every 10 min (the first value and
+    CHANGES only: "IP/VPN CHANGED: 1.1.1.1 / GB -> 2.2.2.2 | Leeds, GB"); two failed checks in a
+    row are logged; a wrong VPN country sends an alert (at most every 30 min);
+  * alert "Stream not recovering" after 4 refreshes in a row without any video element
+    (at most one alert every 30 min; the log shows "(N in a row)").
+- All other platforms (DAZN, Docomo, ...) behave exactly as in 0.3.19.
+
+
 v0.3.19 — Docomo click that misses the visible area, honest failure, notifications
 -----------------------------------------------------------------------
 - Click on platforms that must not move the page (Docomo): before clicking, the
