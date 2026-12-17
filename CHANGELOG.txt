@@ -7,7 +7,7 @@ ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
 (The Python tool has its own CHANGELOG.txt.)
 
 
-v0.3.20 — Sky Sports+
+v0.3.21 — Sky Sports+ (same content as the builds that were published as 0.3.20; a new number so the PCs update)
 -----------------------------------------------------------------------
 - NEW platform "Sky Sports+" (24/7 stream, https://www.skysports.com/watch/sky-sports-plus):
   after every refresh it waits 30 s, looks for the player's play button

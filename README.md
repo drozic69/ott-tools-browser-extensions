@@ -109,7 +109,7 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 ## v0.3.17
 - Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
 
-## v0.3.20
+## v0.3.21
 - **Sky Sports+** added (24/7). After each refresh it waits 30 s, clicks the play button
   (`#play-pause-btn`, only when it says "play") and refreshes again if there is still no video.
   For Sky only: the button is found within 3 s, IP/VPN changes are logged every 10 min,
