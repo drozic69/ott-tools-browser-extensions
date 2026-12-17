@@ -24,6 +24,9 @@ v0.3.20 — Sky Sports+
     row are logged; a wrong VPN country sends an alert (at most every 30 min);
   * alert "Stream not recovering" after 4 refreshes in a row without any video element
     (at most one alert every 30 min; the log shows "(N in a row)").
+- Sky Sports+: the player autoplays after a refresh and keeps its overlay (title card, big pause
+  button, controls) until the mouse touches it. When the video runs, the mouse is moved over the
+  player and then away from it (log: "mouse moved over the player and away"), so the controls hide.
 - All other platforms (DAZN, Docomo, ...) behave exactly as in 0.3.19.
 
 

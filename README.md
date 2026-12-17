@@ -114,6 +114,7 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
   (`#play-pause-btn`, only when it says "play") and refreshes again if there is still no video.
   For Sky only: the button is found within 3 s, IP/VPN changes are logged every 10 min,
   and an alert is sent after 4 refreshes in a row without a video.
+- Sky: after a refresh the mouse is moved over the player and away, so the overlay/controls hide.
 - All other platforms are unchanged.
 
 ## v0.3.19

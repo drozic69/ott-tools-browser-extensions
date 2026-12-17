@@ -630,6 +630,31 @@ async function ipWatch(job, rule) {
   await setJob(job);
 }
 
+// v0.3.20 (Sky Sports+): after a refresh the player autoplays and keeps its overlay (title card, big pause button, controls) because the mouse never
+// touched it. Move the mouse over the player and then away from it so the player hides its controls.
+function pageVideoSpot() {                                  // runs in the page
+  const v = document.querySelector('video');
+  if (!v) return null;
+  const r = v.getBoundingClientRect();
+  if (r.width < 20 || r.height < 20) return null;
+  const cl = (n, a, b) => Math.min(b, Math.max(a, n));
+  return { cx: Math.round(cl(r.left + r.width / 2, 2, innerWidth - 2)), cy: Math.round(cl(r.top + r.height / 2, 2, innerHeight - 2)),
+           ax: Math.round(cl(r.left + 20, 2, innerWidth - 2)), ay: Math.round(r.top > 40 ? r.top - 25 : 3) };
+}
+async function parkMouse(job, rule) {
+  if (!rule.wakeControls || !job.trusted) return;
+  try {
+    const res = await chrome.scripting.executeScript({ target: { tabId: job.tabId }, func: pageVideoSpot });
+    const sp = res && res[0] && res[0].result;
+    if (!sp) return;
+    await withDebugger(job.tabId, async target => {
+      const mv = (x, y) => chrome.debugger.sendCommand(target, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none' });
+      await mv(sp.cx, sp.cy); await sleep(800); await mv(sp.ax, sp.ay);
+    });
+    await log('  ▶ mouse moved over the player and away (the player hides its controls)', 'ok');
+  } catch { /* not important – the video itself is fine */ }
+}
+
 async function dismissNotice(job, rule) {
   if (!rule || !rule.dismissNotice) return;
   try {
@@ -734,7 +759,9 @@ async function freezeTick() {
       await setJob(job); await log(`⏳ video not started yet (${fz.zero}/${MAX_ZERO})`, 'warn'); return;
     }
     fz.zero = 0; fz.zeroRecov = 0; fz.prev = t; await setJob(job);
-    await log(`▶ first sample: ${t.toFixed(1)} s`); return;
+    await log(`▶ first sample: ${t.toFixed(1)} s`);
+    await parkMouse(job, rule);
+    return;
   }
 
   const delta = t - fz.prev;

@@ -304,6 +304,14 @@
     if (ok) {
       if (rule.hideControls) {                           // move the mouse onto the page header so the player controls hide
         const h = document.querySelector(rule.hideControls);
+        if (h && job.trusted && rule.wakeControls) {      // v0.3.20 (Sky): an autoplaying player never saw the mouse – go over it first, then away
+          const v = document.querySelector('video');
+          if (v) {
+            const vr = v.getBoundingClientRect();
+            await send({ type: 'trustedHover', x: Math.min(innerWidth - 2, Math.max(2, Math.round(vr.left + vr.width / 2))), y: Math.min(innerHeight - 2, Math.max(2, Math.round(vr.top + vr.height / 2))) });
+            await nap(800);
+          }
+        }
         if (h && job.trusted) {
           const r = h.getBoundingClientRect();
           await send({ type: 'trustedHover', x: Math.max(0, Math.round(r.left + r.width / 2)), y: Math.max(0, Math.round(r.top + Math.min(r.height, 40) / 2)) });

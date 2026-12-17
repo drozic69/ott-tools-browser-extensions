@@ -1183,7 +1183,9 @@
       },
       "scanOffset": 60,
       "windowSize": "SM",
-      "vpnCountry": "GB"
+      "vpnCountry": "GB",
+      "hideControls": "header, nav, h1",
+      "wakeControls": true
     }
   ]
 }
