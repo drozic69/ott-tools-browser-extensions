@@ -7,6 +7,14 @@ ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
 (The Python tool has its own CHANGELOG.txt.)
 
 
+v0.3.22 — Canal+ without an end time
+-----------------------------------------------------------------------
+- Canal+ is a 24/7 channel: freeze detection no longer stops 6 h after the start
+  (same as DSTV and Sky Sports+; "noEnd" in platforms.json). It runs until you stop it.
+  The "Freeze detection until" field still works (maximum 7 days ahead).
+- No other platform changed.
+
+
 v0.3.21 — Sky Sports+ (same content as the builds that were published as 0.3.20; a new number so the PCs update)
 -----------------------------------------------------------------------
 - NEW platform "Sky Sports+" (24/7 stream, https://www.skysports.com/watch/sky-sports-plus):

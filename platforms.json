@@ -1147,7 +1147,7 @@
       },
       "freeze": {
         "default": true,
-        "noEnd": false,
+        "noEnd": true,
         "recovery": "refreshOnly"
       },
       "scanOffset": 60,
