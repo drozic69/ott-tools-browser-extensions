@@ -7,6 +7,16 @@ ott_autoclicker.py; where a change mirrors one in the Python tool it is noted.
 (The Python tool has its own CHANGELOG.txt.)
 
 
+v0.3.23 — Freeze detection: 6 h counted from when the video starts
+-----------------------------------------------------------------------
+- The default end of freeze detection is now 6 h after playback started, not
+  6 h after the planned start. A job set up many hours before the game no longer
+  loses freeze detection (seen on Docomo: detection ended 30 s after the video
+  started because the job had been started ~14 h earlier).
+- Unchanged: "Freeze detection until" still overrides; noEnd platforms (DSTV,
+  Canal+, Sky Sports+) still have no end; after a re-monitor the end is kept.
+
+
 v0.3.22 — Canal+ without an end time
 -----------------------------------------------------------------------
 - Canal+ is a 24/7 channel: freeze detection no longer stops 6 h after the start

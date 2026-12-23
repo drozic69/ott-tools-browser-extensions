@@ -109,6 +109,9 @@ Two layers (the extension is loaded from a folder, so Chrome cannot replace its 
 ## v0.3.17
 - Prime Video: the "Live Content Information" dialog (Close player / Continue) is closed automatically (Continue + 'Don't show this message again'), after the click cycle and on every freeze check. Text-based, not tested on the real page.
 
+## v0.3.23
+Freeze detection default end = 6 h after the video starts (was: 6 h after the planned start). "Freeze detection until" and `noEnd` behave as before.
+
 ## v0.3.22
 - Canal+ (24/7): freeze detection has no automatic end any more (like DSTV and Sky Sports+).
 

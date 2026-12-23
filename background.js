@@ -487,7 +487,7 @@ async function onSuccess(job) {
   job.misses = 0;
   const rule = await ruleFor(job);
   if (job.freeze) {
-    const fe = job.freezeEndAt !== undefined ? job.freezeEndAt : (rule.freeze.noEnd ? null : job.startAt + 6 * 3600_000);
+    const fe = job.freezeEndAt !== undefined ? job.freezeEndAt : (rule.freeze.noEnd ? null : Date.now() + 6 * 3600_000);   // 6 h counted from when playback started (not from the planned start)
     Object.assign(job, { phase: 'freeze', freezeEndAt: fe, fz: { prev: null, zero: 0, zeroRecov: 0, hold: Date.now() + FREEZE_SETTLE_MS, helpers: false } });
     await setJob(job);
     chrome.alarms.create('freeze', { periodInMinutes: FREEZE_CHECK_MIN });
